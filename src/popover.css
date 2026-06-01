@@ -1,0 +1,153 @@
+:root {
+	--toneytm-foreground: hsl(210, 40%, 98%);
+	--toneytm-muted-foreground: #ffffff;
+	--toneytm-muted-background: rgba(0, 0, 0, 0.1);
+	--toneytm-card-foreground: hsl(210, 40%, 98%);
+	--toneytm-primary: hsl(348, 83%, 46%);
+	--toneytm-secondary: #ad314a;
+	--toneytm-popover-bg: rgba(0, 0, 0, 0.1);
+	--toneytm-radius: 0.5rem;
+}
+
+.toneytm-popover {
+	visibility: hidden;
+	opacity: 0;
+	transform: translateY(-8px);
+
+	transition:
+		opacity 150ms cubic-bezier(0.4, 0, 0.2, 1),
+		transform 150ms cubic-bezier(0.4, 0, 0.2, 1);
+
+	position: absolute;
+	z-index: 100;
+	background-color: var(--toneytm-popover-bg);
+	backdrop-filter: blur(12px);
+	border: 1px solid transparent;
+	border-radius: var(--toneytm-radius);
+	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+	width: 280px;
+	padding: 1rem;
+
+	user-select: none;
+}
+
+.toneytm-popover.active {
+	visibility: visible;
+	opacity: 1;
+	transform: translateY(0);
+}
+
+.toneytm-popover.force-visible {
+	visibility: visible;
+}
+
+.popover-content {
+	display: flex;
+	flex-direction: column;
+	gap: 1.25rem;
+}
+
+.control-group {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+}
+
+.control-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+
+.control-header label {
+	font-size: 10pt;
+	font-weight: 500;
+	color: var(--toneytm-card-foreground);
+}
+
+.slider-value {
+	font-size: 10pt;
+	font-weight: 500;
+	color: var(--toneytm-muted-foreground);
+	background-color: var(--toneytm-muted-background);
+	padding: 0.1rem 0.4rem;
+	border-radius: 0.25rem;
+}
+
+input[type='range'] {
+	-webkit-appearance: none;
+	appearance: none;
+	width: 100%;
+	height: 4px;
+	background: var(--toneytm-secondary);
+	border-radius: 5px;
+	outline: none;
+	cursor: pointer;
+}
+
+input[type='range']::-webkit-slider-thumb {
+	-webkit-appearance: none;
+	appearance: none;
+	width: 13px;
+	height: 13px;
+	background: var(--toneytm-foreground);
+	border: 1px solid transparent;
+	border-radius: 50%;
+	cursor: pointer;
+}
+
+.toggle-container {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	font-size: 10pt;
+	font-weight: 500;
+	color: var(--toneytm-card-foreground);
+}
+
+.toggle-switch {
+	position: relative;
+	width: 44px;
+	height: 24px;
+}
+
+.toggle-switch input[type='checkbox'] {
+	opacity: 0;
+	width: 0;
+	height: 0;
+	-webkit-appearance: none;
+	-moz-appearance: none;
+	appearance: none;
+}
+
+.toggle-slider {
+	position: absolute;
+	cursor: pointer;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background-color: var(--toneytm-muted-background);
+	transition: background-color 0.3s;
+	border-radius: 24px;
+}
+
+.toggle-slider:before {
+	position: absolute;
+	content: '';
+	height: 18px;
+	width: 18px;
+	background-color: var(--toneytm-foreground);
+	border-radius: 50%;
+	top: 3px;
+	left: 3px;
+	transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+input:checked + .toggle-slider {
+	background-color: var(--toneytm-primary);
+}
+
+input:checked + .toggle-slider:before {
+	transform: translateX(20px);
+}
